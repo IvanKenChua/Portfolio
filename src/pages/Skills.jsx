@@ -101,7 +101,7 @@ export const Skills = () => {
               { name: "Social Media Graphics", level: 90, desc: "Content creation, campaign visuals, platform optimization" },
               { name: "Presentation Design", level: 85, desc: "PowerPoint, Google Slides, visual storytelling" },
               { name: "Photography & Editing", level: 80, desc: "Event coverage, Lightroom, Photoshop retouching" },
-              { name: "UI/UX Design", level: 75, desc: "Figma, wireframing, prototyping, user flows" },
+              { name: "UI/UX Design", level: 75, desc: "Wireframing, prototyping, user flows, interface design" },
             ].map((skill, idx) => (
               <div key={skill.name} className="glass p-6 rounded-2xl animate-fade-in" style={{ animationDelay: `${(idx + 1) * 100}ms` }}>
                 <div className="flex items-center justify-between mb-3">

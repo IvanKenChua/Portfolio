@@ -255,7 +255,7 @@ export const Hero = () => {
       )}
       {showPortfolio && (
         <FlipbookModal
-          src="/portfolio.pdf"
+          src="/new_portfolio.pdf"
           title="Portfolio"
           onClose={() => setShowPortfolio(false)}
         />

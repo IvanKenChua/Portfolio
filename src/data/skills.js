@@ -1,6 +1,6 @@
 // Skills data — edit freely.
 // `icon` accepts a single icon slug, `icons` accepts multiple (shown side by side).
-// Slugs map to brand logos in src/data/skillIcons.js, e.g. "figma", "adobephotoshop",
+// Slugs map to brand logos in src/data/skillIcons.js, e.g. "adobeillustrator", "adobephotoshop",
 // "visualstudiocode", "canva", "openai" (ChatGPT), "googlegemini", etc.
 
 export const skills = [
@@ -15,14 +15,14 @@ export const skills = [
     icon: "adobephotoshop",
   },
   {
+    name: "Adobe Illustrator",
+    subtitle: "Vector & Logo Design",
+    icon: "adobeillustrator",
+  },
+  {
     name: "Canva",
     subtitle: "Graphic & Social Media Design",
     icon: "canva",
-  },
-  {
-    name: "Figma",
-    subtitle: "UI/UX Design",
-    icon: "figma",
   },
   {
     name: "CapCut",

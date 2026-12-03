@@ -31,6 +31,14 @@ const socials = [
     href: "https://www.facebook.com/IvanKenChua/",
     label: "Facebook",
   },
+  {
+    href: "https://kenvaskreative.vercel.app/",
+    label: "Kenvas Kreative",
+    logo: {
+      light: "/kenvas-dark.svg",
+      dark: "/kenvas-light.svg",
+    },
+  },
 ];
 
 const hideBrokenImage = (e) => {
@@ -72,9 +80,9 @@ const featuredProjects = [
     category: "Sublimation",
     description: "A sublimation-printed polo shirt design for The Machighian, showcasing school identity through vibrant apparel graphics.",
     year: "2026",
-    thumbnail: "/projects/sublimation/the_machighian_polo_shirt/the_machighian_poloshirt-cover.png",
+    thumbnail: "/projects/sublimation/the_machighian_polo_shirt/machighian_polo-cover.png",
     images: [
-      "/projects/sublimation/the_machighian_polo_shirt/the_machighian_poloshirt-cover.png",
+      "/projects/sublimation/the_machighian_polo_shirt/machighian_polo-cover.png",
       "/projects/sublimation/the_machighian_polo_shirt/the_machighian_poloshirt1.png",
       "/projects/sublimation/the_machighian_polo_shirt/the_machighian_poloshirt2.png",
     ],
@@ -83,18 +91,15 @@ const featuredProjects = [
     id: "bbc-windowposter",
     title: "Better Batter Café Window Posters",
     category: "Posters",
-    description: "A collection of promotional window posters created for Better Batter Café, featuring baked goods, brownies, cookies, coffee, and featured café selections.",
+    description: "A collection of promotional window posters created for Better Batter Café, featuring baked brownies, baked goods, brownies, and cookies.",
     year: "2026",
-    thumbnail: "/projects/posters/bbc_windowposter/bbc-poster-cover.png",
+    thumbnail: "/projects/posters/bbc_windowposter/bbc-window-poster-cover.png",
     images: [
-      "/projects/posters/bbc_windowposter/bbc-poster-cover.png",
+      "/projects/posters/bbc_windowposter/bbc-window-poster-cover.png",
       "/projects/posters/bbc_windowposter/bbc_windowposter_bakedbrownies.png",
       "/projects/posters/bbc_windowposter/bbc_windowposter_bakedgoods.png",
       "/projects/posters/bbc_windowposter/bbc_windowposter_brownies.png",
       "/projects/posters/bbc_windowposter/bbc_windowposter_cookies.png",
-      "/projects/posters/bbc_windowposter/bbc_windowposter_favepicks.png",
-      "/projects/posters/bbc_windowposter/bbc_windowposter_saigoncoffee.png",
-      "/projects/posters/bbc_windowposter/bbc_windowposter_saigoncoffee2.png",
     ],
   },
 ];
@@ -259,11 +264,29 @@ export const Home = () => {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
+                    title={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 rounded-full glass hover:bg-primary/10 hover:text-primary hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    <social.icon className="w-5 h-5" />
+                    {social.logo ? (
+                      <>
+                        <img
+                          src={social.logo.light}
+                          alt=""
+                          aria-hidden="true"
+                          className="kenvas-mark kenvas-mark--light-mode w-5 h-5 object-contain"
+                        />
+                        <img
+                          src={social.logo.dark}
+                          alt=""
+                          aria-hidden="true"
+                          className="kenvas-mark kenvas-mark--dark-mode w-5 h-5 object-contain"
+                        />
+                      </>
+                    ) : (
+                      <social.icon className="w-5 h-5" />
+                    )}
                   </a>
                 ))}
               </div>

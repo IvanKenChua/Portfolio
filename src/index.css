@@ -55,6 +55,22 @@
   --surface: #1a2329;
 }
 
+.kenvas-mark--light-mode {
+  display: block;
+}
+
+.kenvas-mark--dark-mode {
+  display: none;
+}
+
+.dark .kenvas-mark--light-mode {
+  display: none;
+}
+
+.dark .kenvas-mark--dark-mode {
+  display: block;
+}
+
 html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,

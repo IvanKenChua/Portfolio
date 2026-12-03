@@ -5,6 +5,14 @@ const socialLinks = [
   { icon: Github, href: "https://github.com/IvanKenChua", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/ivankenchua/", label: "LinkedIn" },
   { icon: Facebook, href: "https://www.facebook.com/IvanKenChua/", label: "Facebook" },
+  {
+    href: "https://kenvaskreative.vercel.app/",
+    label: "Kenvas Kreative",
+    logo: {
+      light: "/kenvas-dark.svg",
+      dark: "/kenvas-light.svg",
+    },
+  },
 ];
 
 const footerLinks = [
@@ -58,11 +66,29 @@ export const Footer = () => {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
+                title={social.label}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-full glass hover:bg-primary/10 hover:text-primary hover:-translate-y-0.5 transition-all"
               >
-                <social.icon className="w-5 h-5" />
+                {social.logo ? (
+                  <>
+                    <img
+                      src={social.logo.light}
+                      alt=""
+                      aria-hidden="true"
+                      className="kenvas-mark kenvas-mark--light-mode w-5 h-5 object-contain"
+                    />
+                    <img
+                      src={social.logo.dark}
+                      alt=""
+                      aria-hidden="true"
+                      className="kenvas-mark kenvas-mark--dark-mode w-5 h-5 object-contain"
+                    />
+                  </>
+                ) : (
+                  <social.icon className="w-5 h-5" />
+                )}
               </a>
             ))}
           </div>

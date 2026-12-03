@@ -20,6 +20,14 @@ const socials = [
     href: "https://www.facebook.com/IvanKenChua/",
     label: "Facebook",
   },
+  {
+    href: "https://kenvaskreative.vercel.app/",
+    label: "Kenvas Kreative",
+    logo: {
+      light: "/kenvas-dark.svg",
+      dark: "/kenvas-light.svg",
+    },
+  },
 ];
 
 const experiences = [
@@ -127,6 +135,19 @@ const experiences = [
       "Prepared digital presentations and visual materials for organizational programs while also serving as photographer, enhancing the professionalism and overall impact of CSIT-S activities.",
     ],
   },
+];
+
+const certifications = [
+  { title: "Scale Creative Campaigns", provider: "Canva", year: "2026" },
+  { title: "Canva Essentials", provider: "Canva", year: "2026" },
+  { title: "Marketing with Canva", provider: "Canva", year: "2026" },
+  { title: "23rd Regional Tertiary Schools Press Conference", provider: "Association of Tertiary Schools Publication Advisers of Bicol, Inc.", year: "2026" },
+  { title: "DEVCON Legazpi Campus Roadshow", provider: "DEVCON Legazpi Chapter", year: "2025" },
+  { title: "OSSEI National Conference on Campus Journalism and 19th Writing Competition", provider: "Organization of Student Services Educators, Inc.", year: "2025" },
+  { title: "13th Bicol Youth Congress in Information Technology", provider: "Junior Philippine Computer Society CSPC Chapter", year: "2025" },
+  { title: "Scipy Albay 13th National Photo & Video Convention", provider: "Mayon Photography Club", year: "2024" },
+  { title: "Bicol IT Students Congress", provider: "Council of Deans and Program Heads for Information Technology Education-Region V", year: "2024" },
+  { title: "SPARKLEARN: 2nd Bicol Blockchain Conference", provider: "Bicol Blockchain Community", year: "2023" },
 ];
 
 const hideBrokenImage = (e) => {
@@ -251,11 +272,29 @@ export const About = () => {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
+                    title={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 rounded-full glass hover:bg-primary/10 hover:text-primary hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    <social.icon className="w-5 h-5" />
+                    {social.logo ? (
+                      <>
+                        <img
+                          src={social.logo.light}
+                          alt=""
+                          aria-hidden="true"
+                          className="kenvas-mark kenvas-mark--light-mode w-5 h-5 object-contain"
+                        />
+                        <img
+                          src={social.logo.dark}
+                          alt=""
+                          aria-hidden="true"
+                          className="kenvas-mark kenvas-mark--dark-mode w-5 h-5 object-contain"
+                        />
+                      </>
+                    ) : (
+                      <social.icon className="w-5 h-5" />
+                    )}
                   </a>
                 ))}
               </div>
@@ -399,6 +438,48 @@ export const About = () => {
         </div>
       </section>
 
+      {/* Certifications Section */}
+      <section className="section-pad relative overflow-hidden bg-muted/30">
+        <div className="absolute top-1/3 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl" aria-hidden="true" />
+
+        <div className="section-container relative z-10">
+          <div className="max-w-3xl mb-10 md:mb-12">
+            <span className="section-eyebrow animate-fade-in">Certifications</span>
+            <h2 className="section-heading mt-4 mb-5 animate-fade-in animation-delay-100">
+              Trainings, seminars &{" "}
+              <span className="font-serif italic font-normal text-foreground">
+                workshops.
+              </span>
+            </h2>
+            <p className="text-muted-foreground animate-fade-in animation-delay-200">
+              A record of the seminars, trainings, and workshops I've joined to keep
+              sharpening my craft and stay current with the industry.
+            </p>
+          </div>
+
+          <div className="glass rounded-2xl border border-border/50 overflow-hidden animate-fade-in animation-delay-300">
+            <div className="hidden sm:grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-4 px-5 py-3 border-b border-border/50 text-xs uppercase tracking-wider text-muted-foreground">
+              <span>Event</span>
+              <span>Provider</span>
+              <span>Year</span>
+            </div>
+
+            <ul className="divide-y divide-border/50">
+              {certifications.map((cert) => (
+                <li
+                  key={`${cert.title}-${cert.year}`}
+                  className="grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-1 sm:gap-4 px-5 py-4 hover:bg-surface/50 transition-colors"
+                >
+                  <span className="text-sm font-medium text-foreground">{cert.title}</span>
+                  <span className="text-sm text-muted-foreground">{cert.provider}</span>
+                  <span className="text-sm font-medium text-primary sm:text-right">{cert.year}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="section-pad relative overflow-hidden">
         <div
@@ -441,7 +522,7 @@ export const About = () => {
       )}
       {showPortfolio && (
         <FlipbookModal
-          src="/portfolio.pdf"
+          src="/new_portfolio.pdf"
           title="Portfolio"
           onClose={() => setShowPortfolio(false)}
         />

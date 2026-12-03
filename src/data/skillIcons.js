@@ -3,7 +3,6 @@ import {
   siClaude,
   siDart,
   siDeepseek,
-  siFigma,
   siFirebase,
   siFlutter,
   siGit,
@@ -21,7 +20,6 @@ const github = { ...siGithub, fill: "var(--color-foreground)" };
 
 export const skillIcons = {
   // — provided by the current simple-icons package —
-  figma: siFigma,
   google: siGoogle,
   dart: siDart,
   javascript: siJavascript,
