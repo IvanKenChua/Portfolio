@@ -5,10 +5,14 @@ import {
   Send,
   CheckCircle,
   AlertCircle,
+  ChevronDown,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/Button";
-import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useEffect, useRef } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+
+const FORMSPREE_FORM_ID = "mrpkgzdv";
 
 const contactInfo = [
   {
@@ -31,68 +35,43 @@ const contactInfo = [
   },
 ];
 
-const inputClasses =
-  "w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-muted-foreground/50";
+const projectTypes = [
+  "Logo & Branding",
+  "Social Media Graphics",
+  "Print & Business Materials",
+  "Personal & Event Design",
+  "Digital & Presentation Design",
+  "Custom Design & Merchandise",
+  "Other",
+];
+
+const fieldClasses =
+  "w-full rounded-xl border border-border bg-surface/70 px-4 py-3 text-[15px] text-foreground outline-none transition-all placeholder:text-muted-foreground/60 hover:border-primary/30 focus:border-primary focus:ring-2 focus:ring-primary/25";
+
+const labelClasses = "mb-2 block text-sm font-medium text-foreground";
+
+const RequiredMark = () => (
+  <span className="ml-0.5 text-primary" aria-hidden="true">
+    *
+  </span>
+);
 
 export const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState({
-    type: null,
-    message: "",
-  });
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+  const formRef = useRef(null);
 
-  const handleChange = (field) => (e) => {
-    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setIsLoading(true);
-    setSubmitStatus({ type: null, message: "" });
-    try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables."
-        );
-      }
-
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        publicKey
-      );
-
-      setSubmitStatus({
-        type: "success",
-        message: "Message sent successfully! I'll get back to you soon.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("EmailJS error:", error);
-      setSubmitStatus({
-        type: "error",
-        message:
-          error?.text || error?.message || "Failed to send message. Please try again later.",
-      });
-    } finally {
-      setIsLoading(false);
+  // Clear the fields once Formspree confirms the submission.
+  useEffect(() => {
+    if (state.succeeded && formRef.current) {
+      formRef.current.reset();
     }
-  };
+  }, [state.succeeded]);
+
+  const formErrors = state.errors ? state.errors.getFormErrors() : [];
+  const emailErrors = state.errors ? state.errors.getFieldErrors("email") : [];
+  const messageErrors = state.errors
+    ? state.errors.getFieldErrors("message")
+    : [];
 
   return (
     <div className="min-h-screen">
@@ -116,98 +95,226 @@ export const Contact = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
-            <div className="glass p-6 sm:p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
-              <form className="space-y-6" onSubmit={handleSubmit}>
+          <div className="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6 lg:gap-8 max-w-6xl mx-auto items-start">
+            {/* Contact form */}
+            <div className="glass p-6 sm:p-8 rounded-3xl border border-primary/25 bg-gradient-to-br from-surface/90 via-surface/50 to-background/40 shadow-[0_20px_60px_-30px_rgba(32,178,166,0.45)] animate-fade-in animation-delay-300">
+              <div className="flex items-center gap-3 mb-6 sm:mb-8">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                  <Send className="w-5 h-5 text-primary" aria-hidden="true" />
+                </div>
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    Name *
+                  <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
+                    Send Me a Message
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Tell me about your project and I'll get back to you.
+                  </p>
+                </div>
+              </div>
+
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                className="space-y-5 sm:space-y-6"
+              >
+                {/* Row 1: Name + Email */}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className={labelClasses}>
+                      Full Name <RequiredMark />
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      aria-required="true"
+                      autoComplete="name"
+                      placeholder="Your full name"
+                      className={fieldClasses}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className={labelClasses}>
+                      Email Address <RequiredMark />
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      aria-required="true"
+                      autoComplete="email"
+                      inputMode="email"
+                      placeholder="your.email@example.com"
+                      className={fieldClasses}
+                      aria-describedby={
+                        emailErrors.length > 0 ? "email-error" : undefined
+                      }
+                      aria-invalid={emailErrors.length > 0}
+                    />
+                    <ValidationError
+                      field="email"
+                      errors={state.errors}
+                      id="email-error"
+                      className="mt-2 text-sm text-red-600 dark:text-red-400"
+                    />
+                  </div>
+                </div>
+
+                {/* Row 2: Project type + Budget */}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="project_type" className={labelClasses}>
+                      Project Type
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="project_type"
+                        name="project_type"
+                        defaultValue=""
+                        className={`${fieldClasses} appearance-none pr-11 has-[option[value='']:checked]:text-muted-foreground/60`}
+                      >
+                        <option value="">Select project type</option>
+                        {projectTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="budget_range" className={labelClasses}>
+                      Budget Range
+                    </label>
+                    <input
+                      id="budget_range"
+                      name="budget_range"
+                      type="text"
+                      placeholder="e.g., ₱500 - ₱1,000"
+                      className={fieldClasses}
+                    />
+                  </div>
+                </div>
+
+                {/* Row 3: Subject */}
+                <div>
+                  <label htmlFor="subject" className={labelClasses}>
+                    Subject <RequiredMark />
                   </label>
                   <input
-                    id="name"
-                    name="name"
+                    id="subject"
+                    name="subject"
                     type="text"
                     required
-                    autoComplete="name"
-                    placeholder="Your complete name"
-                    value={formData.name}
-                    onChange={handleChange("name")}
-                    className={inputClasses}
+                    aria-required="true"
+                    placeholder="Brief description of your project"
+                    className={fieldClasses}
                   />
                 </div>
 
+                {/* Row 4: Message */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    Email *
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder="Your.email@example.com"
-                    value={formData.email}
-                    onChange={handleChange("email")}
-                    className={inputClasses}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Message *
+                  <label htmlFor="message" className={labelClasses}>
+                    Message <RequiredMark />
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
                     required
-                    value={formData.message}
-                    onChange={handleChange("message")}
-                    placeholder="Tell me more about your project in mind..."
-                    className={`${inputClasses} resize-none`}
+                    aria-required="true"
+                    placeholder="Tell me more about your project, goals, timeline, and any specific requirements..."
+                    className={`${fieldClasses} min-h-[140px] resize-y`}
+                    aria-describedby={
+                      messageErrors.length > 0 ? "message-error" : undefined
+                    }
+                    aria-invalid={messageErrors.length > 0}
+                  />
+                  <ValidationError
+                    field="message"
+                    errors={state.errors}
+                    id="message-error"
+                    className="mt-2 text-sm text-red-600 dark:text-red-400"
                   />
                 </div>
+
+                {/* Submission feedback */}
+                {state.succeeded && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-foreground"
+                  >
+                    <CheckCircle
+                      className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <p className="leading-relaxed">
+                      Thank you for reaching out! Your message has been sent
+                      successfully. I'll get back to you as soon as possible.
+                    </p>
+                  </div>
+                )}
+
+                {formErrors.length > 0 && !state.submitting && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600 dark:text-red-400"
+                  >
+                    <AlertCircle
+                      className="mt-0.5 h-5 w-5 flex-shrink-0"
+                      aria-hidden="true"
+                    />
+                    <p className="leading-relaxed">
+                      Sorry, something went wrong while sending your message.
+                      Please try again in a moment, or email me directly at{" "}
+                      <a
+                        href="mailto:ivankenchua@gmail.com"
+                        className="font-medium underline underline-offset-2 hover:text-foreground"
+                      >
+                        ivankenchua@gmail.com
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
 
                 <Button
                   className="w-full"
                   type="submit"
                   size="lg"
-                  disabled={isLoading}
+                  disabled={state.submitting}
+                  aria-busy={state.submitting}
                 >
-                  {isLoading ? (
-                    <>Sending...</>
+                  {state.submitting ? (
+                    <>
+                      <Loader2
+                        className="w-5 h-5 animate-spin"
+                        aria-hidden="true"
+                      />
+                      Sending...
+                    </>
                   ) : (
                     <>
                       Send Message
-                      <Send className="w-5 h-5" />
+                      <Send className="w-5 h-5" aria-hidden="true" />
                     </>
                   )}
                 </Button>
-
-                {submitStatus.type && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className={`flex items-center gap-3 p-4 rounded-xl ${
-                      submitStatus.type === "success"
-                        ? "bg-green-500/10 border border-green-500/20 text-green-400"
-                        : "bg-red-500/10 border border-red-500/20 text-red-400"
-                    }`}
-                  >
-                    {submitStatus.type === "success" ? (
-                      <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                    ) : (
-                      <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    )}
-                    <p className="text-sm">{submitStatus.message}</p>
-                  </div>
-                )}
               </form>
             </div>
 
+            {/* Contact details + availability */}
             <div className="space-y-6 animate-fade-in animation-delay-400">
-              <div className="glass rounded-3xl p-6 sm:p-8">
+              <div className="glass rounded-3xl p-6 sm:p-8 border border-primary/20">
                 <h3 className="text-xl font-semibold mb-6">
                   Contact Information
                 </h3>
@@ -221,7 +328,10 @@ export const Contact = () => {
                       className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
                     >
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors flex-shrink-0">
-                        <item.icon className="w-5 h-5 text-primary" />
+                        <item.icon
+                          className="w-5 h-5 text-primary"
+                          aria-hidden="true"
+                        />
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm text-muted-foreground">

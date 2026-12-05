@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import { WhatIMake } from "@/components/WhatIMake";
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 
 const socials = [
@@ -331,6 +332,9 @@ export const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* What I Make Section */}
+      <WhatIMake />
 
       {/* Featured Work Section */}
       <section className="section-pad relative overflow-hidden">
